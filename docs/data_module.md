@@ -1,5 +1,7 @@
 # `src/data.py` — explained
 
+> *Drafted with the assistance of Claude (Anthropic) as a learning aid; reviewed and tested by the authors.*
+
 *Shared data module of the CNN vs ViT robustness project. Written to explain the code to teammates.*
 
 ---
