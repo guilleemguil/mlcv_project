@@ -221,3 +221,9 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Project data and generated files (re-created by the code)
+data/
+tmp/
+*.npy
+*.tar
