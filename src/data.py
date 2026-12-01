@@ -3,6 +3,8 @@
 Every function downloads data from its official source only if it is not
 already present, so the notebooks can be re-run on any machine
 (Colab, laptop, HPC). Data lives in <repo>/data/, which is ignored by git.
+
+Drafted with the assistance of Claude (Anthropic); reviewed and tested by the authors.
 """
 from pathlib import Path
 import tarfile
