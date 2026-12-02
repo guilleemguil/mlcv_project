@@ -1,0 +1,40 @@
+{
+  "dataset": "pets",
+  "model": "deit_small",
+  "clean_acc": 0.9269555737258108,
+  "probe": {
+    "val_size": 0.2,
+    "val_acc": {
+      "0.001": 0.9415760869565217,
+      "0.01": 0.9442934782608695,
+      "0.1": 0.9375,
+      "1": 0.9415760869565217,
+      "10": 0.9429347826086957,
+      "100": 0.9375
+    },
+    "best_C": 0.01,
+    "best_C_at_grid_edge": false,
+    "iterations": 48,
+    "max_iter": 2000,
+    "converged": true
+  },
+  "c_grid": [
+    0.001,
+    0.01,
+    0.1,
+    1,
+    10,
+    100
+  ],
+  "seed": 42,
+  "versions": {
+    "python": "3.11.14",
+    "numpy": "2.3.5",
+    "torch": "2.9.1",
+    "torchvision": "0.24.1",
+    "timm": "1.0.31",
+    "scikit-learn": "1.8.0",
+    "imagecorruptions": "1.1.2",
+    "pandas": "2.3.3"
+  }
+}
