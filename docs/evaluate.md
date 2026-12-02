@@ -34,8 +34,11 @@ results = evaluate_all(['resnet50_tv_v1', 'deit_small'], 'cifar10')   # several,
 | `resnet50_tv_v1` | torchvision `ResNet50_Weights.IMAGENET1K_V1` (explicit: `DEFAULT` is V2) | 2048 | 76.13% |
 | `resnet50_timm_a1` | timm `resnet50.a1_in1k` | 2048 | 80.4% |
 | `deit_small` | timm `deit_small_patch16_224.fb_in1k` (not distilled) | 384 | 79.8% |
+
+<!-- Disabled for now (commented out in src/models.py):
 | `resnet18_tv_v1` | torchvision `ResNet18_Weights.IMAGENET1K_V1` | 512 | 69.76% |
 | `deit_tiny` | timm `deit_tiny_patch16_224.fb_in1k` (not distilled) | 192 | 72.2% |
+-->
 
 - **`with_head=False`** (CIFAR, Pets): classifier removed. torchvision: `model.fc = Identity`; timm: `num_classes=0`.
   For the ResNets the output is the global-average-pooled feature map. **For DeiT it is the CLS token after the final

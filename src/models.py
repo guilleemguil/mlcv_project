@@ -21,10 +21,11 @@ MODELS = {
                          'feature_dim': 2048, 'imagenet_top1': 80.4},
     'deit_small':       {'source': 'timm', 'weights': 'deit_small_patch16_224.fb_in1k',
                          'feature_dim': 384, 'imagenet_top1': 79.8},
-    'resnet18_tv_v1':   {'source': 'torchvision', 'weights': 'ResNet18_Weights.IMAGENET1K_V1',
-                         'feature_dim': 512, 'imagenet_top1': 69.76},
-    'deit_tiny':        {'source': 'timm', 'weights': 'deit_tiny_patch16_224.fb_in1k',
-                         'feature_dim': 192, 'imagenet_top1': 72.2},
+    # Smaller CNN / ViT pair, disabled for now (uncomment here and in load_model to use them):
+    # 'resnet18_tv_v1':   {'source': 'torchvision', 'weights': 'ResNet18_Weights.IMAGENET1K_V1',
+    #                      'feature_dim': 512, 'imagenet_top1': 69.76},
+    # 'deit_tiny':        {'source': 'timm', 'weights': 'deit_tiny_patch16_224.fb_in1k',
+    #                      'feature_dim': 192, 'imagenet_top1': 72.2},
 }
 
 
@@ -42,9 +43,11 @@ def load_model(name, with_head=False):
     info = MODELS[name]
 
     if info['source'] == 'torchvision':
-        from torchvision.models import resnet18, resnet50, ResNet18_Weights, ResNet50_Weights
-        arch, weights = {'resnet50_tv_v1': (resnet50, ResNet50_Weights.IMAGENET1K_V1),   # explicit V1:
-                         'resnet18_tv_v1': (resnet18, ResNet18_Weights.IMAGENET1K_V1)}[name]  # DEFAULT = V2 for ResNet-50
+        from torchvision.models import resnet50, ResNet50_Weights
+        # from torchvision.models import resnet18, ResNet18_Weights          # disabled: resnet18_tv_v1
+        arch, weights = {'resnet50_tv_v1': (resnet50, ResNet50_Weights.IMAGENET1K_V1),   # explicit V1: DEFAULT = V2
+                         # 'resnet18_tv_v1': (resnet18, ResNet18_Weights.IMAGENET1K_V1),  # disabled
+                         }[name]
         model = arch(weights=weights)
         if not with_head:
             model.fc = torch.nn.Identity()
