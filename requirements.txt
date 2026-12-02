@@ -1,0 +1,24 @@
+# Core deep learning (versions actually used are written to results/predictions/*.json)
+torch==2.14.1
+torchvision==0.29.1
+timm
+
+# Corruptions: exact versions needed to regenerate identical corrupted data
+imagecorruptions==1.1.2
+numpy==2.4.6
+scikit-image
+# imagecorruptions 1.1.2 imports pkg_resources, removed in setuptools >= 81
+setuptools<81
+# On machines without libGL (e.g. ITU HPC compute nodes), replace opencv-python
+# (pulled in by imagecorruptions) with opencv-python-headless of the same version.
+
+# Data handling, metrics, plotting
+pandas
+scikit-learn
+matplotlib
+Pillow
+tqdm
+
+# ImageNet subset (HPC only): download from the gated Hugging Face dataset ILSVRC/imagenet-1k
+huggingface_hub
+pyarrow
