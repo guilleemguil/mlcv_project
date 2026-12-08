@@ -227,3 +227,8 @@ data/
 tmp/
 *.npy
 *.tar
+
+# Executed notebooks from batch runs (outputs, large)
+*_run.ipynb
+# Results of the earlier per-dataset notebooks (kept locally, not committed)
+old_stuff/results/
