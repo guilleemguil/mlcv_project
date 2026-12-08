@@ -74,7 +74,7 @@ Images are produced only when their features are not cached yet.
    ImageNet stores top-1 predictions (`..._pred`) instead of features.
 3. **`ensure_features`**: each image set is generated once and passed through every model that needs it.
 4. **`select_and_fit_probe`**: StandardScaler + LogisticRegression (lbfgs, `max_iter=2000`).
-   C from `[0.001, 0.01, 0.1, 1, 10, 100]`, chosen on a stratified **clean** validation split
+   C from `[0.0001, 0.001, 0.01, 0.1, 1, 10, 100]`, chosen on a stratified **clean** validation split
    (CIFAR: 5,000 of 50,000; Pets: 20% of trainval; `random_state=42`), then refitted on the full clean training set.
    The split depends only on the labels and the seed, so it is the same for every model.
    Convergence and "best C at the edge of the grid" are reported.
