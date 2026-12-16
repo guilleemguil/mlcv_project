@@ -59,8 +59,7 @@ Check Python packages with `srun` on a compute node, not on the login node (impo
 ## Use of generative AI
 
 Parts of this project were drafted with Claude (Anthropic), as declared in the files concerned:
-`src/data.py` and `docs/data_module.md` (William), and `src/models.py`, `src/evaluate.py`, `src/imagenet.py`,
+`src/data.py` and `docs/data_module.md`, and `src/models.py`, `src/evaluate.py`, `src/imagenet.py`,
 the ImageNet sections (6–8) of `notebooks/01_data_preparation.ipynb`, the refactored `notebooks/02_evaluate.ipynb`, `docs/evaluate.md`,
-`scripts/run_evaluate.sh` and this README (Giorgi). The AI was used to draft code and documentation and to debug
-the HPC setup. All code was reviewed, run and checked by the authors; all reported results come from our own runs.
-Experimental design decisions were made by the group. *(Each author completes this section for their own parts.)*
+`scripts/run_evaluate.sh` and this README. The AI was used to draft code and documentation. All code was reviewed, run and checked by the authors; all reported results come from our own runs.
+Experimental design decisions were made by the group.
